@@ -146,6 +146,7 @@
     .site-card:hover .card-bottom svg { transform: translate(2px,-2px); }
     .apps-section { margin-top: 49px; }
     .app-panel { display: flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 139px; padding: 25px 29px; border-radius: 24px; background: var(--surface); color: var(--ink); transition: background-color .22s ease,box-shadow .22s ease; }
+    .app-panel + .app-panel { margin-top: 12px; }
     .app-panel:hover { background:var(--surface-hover); box-shadow:0 10px 30px rgba(0,0,0,.035); }
     .app-info { display: flex; align-items: center; gap: 23px; min-width: 0; }
     .app-icon { width: 55px; height: 55px; border-radius: 16px; flex: 0 0 55px; display: grid; place-items: center; background: var(--surface-raised); color:var(--ink); }
@@ -322,6 +323,17 @@
           </div>
         </div>
         <a class="app-button" href="http://132.232.242.223:8090/login" target="_blank" rel="noopener noreferrer" aria-label="进入应用系统登录页面（新标签页，HTTP）">进入应用 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      </div>
+      <div class="app-panel">
+        <div class="app-info">
+          <div class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg></div>
+          <div>
+            <h3 class="app-title">RAG 知识库</h3>
+            <p class="app-description">用于构建检索增强生成（RAG）知识库。</p>
+            <p class="app-address">132.232.242.223:8010 · HTTP</p>
+          </div>
+        </div>
+        <a class="app-button" href="http://132.232.242.223:8010/" target="_blank" rel="noopener noreferrer" aria-label="进入 RAG 知识库（新标签页，HTTP）">进入知识库 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
       </div>
     </section>
 
