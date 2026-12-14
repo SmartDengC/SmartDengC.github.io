@@ -1,0 +1,29 @@
+[
+  {
+    "year": "2017",
+    "order": 1,
+    "title": "给一年后自己的一封信",
+    "note": "大一写下的信，一年后又用黄色标出了回话。",
+    "url": "https://s.dio.qzz.io/mood/02sznz3c/",
+    "enTitle": "A Letter to Myself, One Year Later",
+    "enNote": "I wrote it in my first year of college. A year later, I added my replies in yellow."
+  },
+  {
+    "year": "2024",
+    "order": 2,
+    "title": "导航｜关于自己",
+    "note": "最初只想给做过的东西留个地方。",
+    "url": "https://k.dio.qzz.io/self/hup3y0ye/",
+    "enTitle": "About Me",
+    "enNote": "I just wanted a place to keep the things I’d made."
+  },
+  {
+    "year": "2026",
+    "order": 3,
+    "title": "StockReview 市场日记",
+    "note": "把每天的行情和自己的操作记在一起。",
+    "url": "https://k.dio.qzz.io/self/7ofa14pi/",
+    "enTitle": "Building StockReview, a Market Journal",
+    "enNote": "Keeping a record of what the market did each day and what I did in response."
+  }
+]

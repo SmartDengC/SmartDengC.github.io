@@ -1,0 +1,90 @@
+:root {
+  --paper:#faf8f3; --ink:#1c1a17; --muted:#69635b; --rule:#c8c3b9; --red:#a12a1d;
+  --song:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --roman:"Baskerville","Times New Roman",var(--song);
+  color-scheme:light;
+  scroll-padding-top:2rem;
+}
+:root[data-theme=dark] {
+  --paper:#1c1b19; --ink:#f2ebdc; --muted:#bbb2a6; --rule:#504b44; --red:#ff9180;
+  color-scheme:dark;
+}
+* {box-sizing:border-box}
+body {
+  margin:auto; width:min(88%,1200px); color:var(--ink); background:var(--paper);
+  font:18px/1.65 var(--roman); -webkit-font-smoothing:antialiased;
+}
+a,button {color:inherit; text-decoration:none; transition:color .18s}
+button {font:inherit; padding:0; background:none; border:none; cursor:pointer}
+a:hover,button:hover,a:hover h3,mark,i,.links a:hover,.row a:hover {color:var(--red)}
+mark {background:none}
+:focus-visible {outline:2px solid var(--red); outline-offset:4px}
+::selection {background:#ecc8b9; color:#201a17}
+header,nav,footer,.pick,.links,.row {display:flex; align-items:baseline; justify-content:space-between}
+header {padding:30px 0 12px; align-items:center}
+.name {font-size:clamp(24px,2.2vw,32px); white-space:nowrap}
+em {margin-left:4px; font-size:.93em}
+nav {align-items:center; gap:clamp(16px,3.1vw,48px); font-size:1.1em}
+nav a,button {padding-block:6px}
+#language {margin-left:1em; font-size:.88em; color:var(--muted)}
+#language b {color:var(--ink); font-weight:600}
+#theme {font:20px Georgia; margin-left:-.65em}
+h1,h2,h3,p,figure {margin:0; font-weight:normal}
+.preface {padding:clamp(72px,7.4vw,110px) 0 clamp(64px,6.4vw,94px)}
+h1 {font:400 clamp(32px,5.03vw,69px)/1.47 var(--song); letter-spacing:.012em}
+:lang(en) h1 {font:400 clamp(44px,5.65vw,83px)/1.1 var(--roman); letter-spacing:-.031em; max-width:23ch; text-wrap:balance}
+.credit {display:inline-block; margin-top:1.2em; font-size:1.08em}
+time {color:var(--muted); font-variant-numeric:tabular-nums; letter-spacing:.03em}
+.credit time {margin-left:1em}
+.preface p {margin-top:clamp(42px,4.7vw,70px); font-size:clamp(19px,2vw,27px)}
+section {display:grid; grid-template-columns:22% 1fr; padding-top:32px; border-top:3px solid; margin-bottom:82px}
+section>div {padding-left:5%; border-left:1px solid var(--rule)}
+h2 {font-size:clamp(24px,2.45vw,36px); font-weight:700; line-height:1.4}
+.pick,article,.row {border-bottom:1px solid var(--rule); padding:1.2em 0}
+.pick:first-child,article:first-child,.row:first-child {padding-top:0}
+.pick {gap:16px}
+.pick time {font-size:1.15em}
+.pick h3 {font-size:clamp(22px,2.25vw,32px); line-height:1.45}
+.pick p,.label,.links,.row a:not(:first-child),footer {color:var(--muted); font-size:.94em}
+.pick p {margin-top:6px}
+small {display:inline-block; margin-left:6px; font-style:italic}
+figure {margin-bottom:70px}
+img {display:block; width:100%; max-height:65vh; object-fit:contain}
+article {padding-block:42px}
+.label {letter-spacing:.04em}
+i {margin-right:.6rem}
+article h3 {font-size:clamp(38px,4vw,58px); line-height:1.25; letter-spacing:-.035em; margin:8px 0 16px}
+article p {max-width:33em; text-wrap:pretty; font-size:1.13em; line-height:1.9}
+.links,.row {justify-content:flex-start; gap:4px 24px; flex-wrap:wrap}
+.links {margin-top:1em}
+.row {padding-block:14px; font-size:1.1em}
+.row a:first-child {margin-right:auto}
+.row span,.links span {font: .75em system-ui; color:var(--red)}
+footer {border-top:1px solid var(--ink); padding:24px 50px 50px 0}
+@media(max-width:760px){
+  body {width:89%; font-size:16px}
+  header {display:block; padding-top:20px}
+  nav {font-size:17px; gap:0; margin-top:10px; border-top:1px solid var(--rule); padding-top:5px}
+  #theme,#language {margin:0}
+  .preface {padding:44px 0 56px}
+  h1 {font-size:6.35vw; line-height:1.72; letter-spacing:0}
+  :lang(en) h1 {font-size:clamp(34px,9.35vw,56px)}
+  .credit {font-size:15px}
+  .preface p {font-size:min(5.6vw,18px); line-height:1.9; margin-top:36px}
+  .break {display:block}
+  section {display:block; border-width:2px; padding-top:18px; margin-bottom:52px}
+  section>div {padding-left:0; border:0}
+  h2 {font-size:23px; margin-bottom:24px}
+  .pick {gap:10px}
+  .pick h3 {font-size:20px}
+  .pick time {font-size:16px}
+  .row {gap:6px 14px; font-size:16px}
+  .links a,.row a {padding:5px 0}
+  article {padding-block:28px}
+  figure {margin-bottom:48px}
+}
+dialog {padding:0; border:1px solid var(--rule); width:min(850px,94vw); color:inherit; background:var(--paper)}
+dialog::backdrop {background:#14121080}
+dialog form {text-align:right; padding:4px 20px}
+iframe {width:100%; height:72vh; height:72dvh; display:block; border:none}
+body:has(dialog[open]) {overflow:hidden}

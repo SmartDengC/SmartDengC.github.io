@@ -18,8 +18,8 @@
     })();
   </script>
   <style>
-    :root { --bg: #fff; --ink: #1d1d1f; --line: #e8e8ed; --blue: #0066cc; color-scheme: light; }
-    :root[data-theme="dark"] { --bg: #08080a; --ink: #f5f5f7; --line: #2c2c30; --blue: #2997ff; color-scheme: dark; }
+    :root { --bg: #faf8f3; --ink: #1c1a17; --line: #c8c3b9; --blue: #a12a1d; color-scheme: light; }
+    :root[data-theme="dark"] { --bg: #08080a; --ink: #f5f5f7; --line: #2c2c30; --blue: #ff9180; color-scheme: dark; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -42,6 +42,7 @@
       border-bottom: 1px solid var(--line);
     }
     h1 { margin: 0; font-size: 18px; font-weight: 650; }
+    [hidden] { display:none }
     a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-size: 14px; text-decoration: none; }
     a:hover { text-decoration: underline; }
     a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
@@ -65,6 +66,7 @@
     <a href="./index.html">返回首页</a>
   </header>
   <main>
+    <p id="status" role="status" style="padding:1em">正在加载问答…</p>
     <chat-page-snippet
       api-url="https://84b2abbb-946c-4465-b906-5a86ea78e65f.search.ai.cloudflare.com/"
       placeholder="输入你的问题…"
@@ -75,11 +77,32 @@
     (() => {
       const chat = document.querySelector('chat-page-snippet');
       const main = chat.parentElement;
+      const english = new URLSearchParams(location.search).get('lang') === 'en';
+      const status = document.getElementById('status');
+      if (english) {
+        status.textContent = 'Loading…';
+        document.documentElement.lang = 'en';
+        document.title = 'Ask my library — Deng Cong';
+        document.querySelector('h1').textContent = 'Ask my library';
+        const home = document.querySelector('header a');
+        home.textContent = 'Back home';
+        home.href = './en.html';
+        chat.removeAttribute('translations');
+        chat.setAttribute('placeholder','Ask a question…');
+      }
+      if (new URLSearchParams(location.search).get('embedded') === '1') {
+        document.querySelector('header a').hidden = true;
+      }
+      const timer = setTimeout(() => {
+        status.textContent = english ? 'Could not load chat. Please try again later.' : '问答暂时无法加载，请稍后再试。';
+      }, 10000);
       chat.remove();
       chat.setAttribute('theme', document.documentElement.dataset.theme);
       customElements.whenDefined('chat-page-snippet').then(() => {
+        clearTimeout(timer);
+        status.remove();
         customElements.upgrade(chat);
-        chat.translations = JSON.parse(chat.getAttribute('translations'));
+        if (chat.hasAttribute('translations')) chat.translations = JSON.parse(chat.getAttribute('translations'));
         main.append(chat);
 
         const mobile = window.matchMedia('(max-width: 640px)');
