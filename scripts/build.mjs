@@ -13,11 +13,10 @@ const urls = {
 }
 function page(en) {
   const t = (zh,english) => en ? english : zh
-  const names = [t('精选','Selected'),t('作品','Work'),t('索引','Index')]
-  const ids = ['selected','work','index']
-  const link = ([id,label]) => {
+  const nav = {index:t('索引','Index'), selected:t('精选','Selected'), work:t('作品','Work')}
+  const link = ([id,label,hint]) => {
     const href = urls[id] + (id==='chat' && en ? '?lang=en' : '')
-    return `<a href="${href}" ${id==='chat'?'':'target="_blank" rel="noopener noreferrer"'}>${label}<span aria-hidden="true"> ↗</span></a>`
+    return `<a href="${href}"${id==='chat'?'':' target="_blank" rel="noopener noreferrer"'}>${label}<span aria-hidden="true"> ↗</span>${hint?` <small>${hint}</small>`:''}</a>`
   }
   const project = [
     ['SuperMew', t('个人知识库','Knowledge base'),
@@ -30,21 +29,30 @@ function page(en) {
      t('知道结果以后，很难再想起当初为什么那样判断。我想在做决定的那一刻写下理由，等事情有了下文，再回来看看自己漏掉了什么。','Once I know how things turned out, it’s hard to remember why I made a choice. I want to write down my reasons at the time, then come back to see what I missed.'),
      [['osCode',t('源码','Source')]]]
   ]
-  const directory = [
-    [['k',t('技术知识库','Engineering')],['s',t('研究手记','Research')],['i',t('生活记录','Life')]],
-    [['mew',t('RAG 知识库 · HTTP','SuperMew · HTTP')],...project[0][3]],
-    [['stock',t('市场研究终端 · HTTP 登录','StockReview · HTTP login')],...project[1][3]],
-    [['os',t('个人认知系统','DengCong OS')],...project[2][3]],
-    [['freq',t('FreqtradeUI · 仅本机','FreqtradeUI · Local only')],['docs',t('文档','Docs')]],
-    [['chat',t('知识库问答','Ask my library')],['repo',t('主页源码','Site source')]]
-  ]
+  const topics = [['k',t('技术知识库','Engineering')],['s',t('研究手记','Research')],['i',t('生活记录','Life')]]
+  const tools = [
+    [['mew',t('RAG 知识库','SuperMew'),'HTTP'],
+     t('用记得的几个词，找回读过的那一页。','Find a page you read with just the words you remember.'),project[0][3]],
+    [['stock',t('市场研究终端','StockReview'),t('HTTP 登录','HTTP login')],
+     t('对照当天行情，复盘自己的每笔操作。','Review each trade alongside the day’s market moves.'),project[1][3]],
+    [['os',t('个人认知系统','DengCong OS')],
+     t('记下做决定时的理由，回头检验当初的判断。','Record why you made a decision and revisit it later.'),project[2][3]],
+    [['freq','FreqtradeUI',t('仅本机','Local only')],
+     t('查看交易机器人的持仓和交易记录。','Check your trading bot’s positions and trade history.'),[['docs',t('文档','Docs')]]],
+    [['chat',t('知识库问答','Ask my library')],
+     t('直接提问，从我的文章和笔记里找答案。','Ask a question and find answers in my articles and notes.'),[['repo',t('主页源码','Site source')]]]
+  ].map(([entry,summary,links]) => `<li class="tool">
+    <div class="entry">${link(entry)}</div>
+    <p>${summary}</p>
+    <div class="links">${links.map(link).join(' ')}</div>
+  </li>`).join('\n')
   const picks = articles.map(a => `<a class="pick" href="${html(a.url)}" target="_blank" rel="noopener noreferrer">
     <div><h3>${html(en?a.enTitle:a.title.replace(/^导航｜/,''))}</h3>
     <p>${html(en?a.enNote:a.note)}${en?' <small>Read in Chinese ↗</small>':''}</p></div><time>${html(a.year)}</time></a>`).join('\n')
   const works = project.map(([name,subtitle,body,links],i) => `<article>
     <div class="label"><i>0${i+1}</i> ${subtitle}</div><h3>${name}</h3>
     <p>${body}</p><div class="links">${links.map(link).join(' ')}</div></article>`).join('\n')
-  const section = (i,heading,content) => `<section id="${ids[i]}"><h2>${heading}</h2><div>${content}</div></section>`
+  const heading = (zh,english) => `<h2>${t(zh,english)}${en?'':` <span lang="en" aria-hidden="true">${english}</span>`}</h2>`
   const file = t('index.html','en.html')
   const title = t('邓聪 · 文字与作品','Deng Cong · Writing & Work')
   const description = t('邓聪的个人主页。旧信、市场日记，还有我给自己写的几个程序。','Letters, market notes, and software I built for myself.')
@@ -62,29 +70,37 @@ function page(en) {
 <link rel="alternate" hreflang="zh-CN" href="https://dengcong.com/">
 <link rel="alternate" hreflang="en" href="https://dengcong.com/en.html">
 <link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="paper.css">
 <script src="paper.js" defer></script>
 </head>
 <body id="top">
-<header><a class="name" href="#top">邓聪 <em>Deng Cong</em></a>
-<nav>${names.map((name,i)=>i===0&&!picks?'':`<a href="#${ids[i]}">${name}</a>`).join('')}
+<header><div class="wrap">
+<div class="bar"><a class="name" href="#top">邓聪 <em>Deng Cong</em></a>
+<nav>${Object.entries(nav).map(([id,name])=>id==='selected'&&!picks?'':`<a href="#${id}">${name}</a>`).join('')}
 <button id="ask" aria-haspopup="dialog">${t('问答','Ask')}</button>
 <a id="language" href="./${en?'index':'en'}.html" hreflang="${en?'zh':'en'}" aria-label="${t('English','中文')}">${en?'中 / <b>EN</b>':'<b>中</b> / EN'}</a>
-<button id="theme" aria-label="${t('切换深浅色','Toggle dark mode')}">◐</button></nav></header>
-<main>
+<button id="theme" aria-label="${t('切换深浅色','Toggle dark mode')}">◐</button></nav></div>
 <div class="preface">
-<h1>${t('如果自己做出来一点东西<mark>，</mark><br>在往后的时间里，能够回忆<mark>，</mark><br>那也是甜的<mark>。</mark>','There’s a sweetness to making something and, years later, being able to look back on it<mark>.</mark>')}</h1>
-<a class="credit" href="https://k.dio.qzz.io/self/hup3y0ye/">${t('关于自己','About Me · in Chinese')} <time datetime="2024-01-25">2024.01.25</time></a>
-<p>${t('后来，我又陆续做了一些东西。<span class="break"></span>都放在这里了。','I’ve made a few more things since then. Here they are.')}</p>
+<h1>${t('你好，我是邓聪。','Hello, I’m Deng Cong.')}</h1>
+<p>${t('如果自己做出来一点东西，<br>在往后的时间里，能够回忆，<br>那也是甜的。','There’s a sweetness to making something and, years later, being able to look back on it.')}</p>
+<a class="credit" href="https://k.dio.qzz.io/self/hup3y0ye/">${t('关于自己','About me · in Chinese')} <span aria-hidden="true">↗</span></a>
 </div>
-${picks?section(0,t('近期精选','Selected'),picks):''}
+</div></header>
+<main class="wrap">
+<section id="index">
+${heading('完整索引','Index')}
+<div class="topics">${topics.map(link).join(' ')}</div>
+<h3>${t('项目与工具','Projects &amp; tools')}</h3>
+<ul>${tools}</ul>
+</section>
+${picks?`<section id="selected">${heading('近期精选','Selected')}${picks}</section>`:''}
 ${existsSync('photo.jpg')?`<figure><img src="photo.jpg" loading="lazy" alt="${t('邓聪的摄影作品','Photograph by Deng Cong')}"></figure>`:''}
-${section(1,t('代表作品','Work'),works)}
-${section(2,t('完整索引','Index'),directory.map(row=>`<div class="row">${row.map(link).join(' ')}</div>`).join('\n'))}
+<section id="work">${heading('代表作品','Work')}<div class="works">${works}</div></section>
 </main>
-<footer>© Deng Cong <a href="#top">${t('回到页首','Back to top')} ↑</a></footer>
+<footer class="wrap">© Deng Cong <a href="#top">${t('回到页首','Back to top')} ↑</a></footer>
 <dialog aria-label="${t('知识库问答','Ask my library')}">
-<form method="dialog"><button>${t('关闭','Close')} ×</button></form>
+<form method="dialog"><strong>${t('知识库问答','Ask my library')}</strong><button>${t('关闭','Close')} ×</button></form>
 <iframe title="${t('知识库问答','Ask my library')}"></iframe>
 </dialog>
 </body></html>\n`

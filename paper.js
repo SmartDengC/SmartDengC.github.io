@@ -23,6 +23,13 @@ syncHash()
 window.addEventListener('hashchange',syncHash)
 const dialog = document.querySelector('dialog')
 const frame = dialog.querySelector('iframe')
+window.addEventListener('message', event => {
+  // Local file previews can have an opaque iframe origin.
+  const sameSite = event.origin === location.origin || (location.protocol === 'file:' && event.origin === 'null')
+  if (sameSite && event.source === frame.contentWindow && event.data === 'close-chat') {
+    dialog.close()
+  }
+})
 document.querySelector('#ask').onclick = () => {
   const url = new URL(chatLink.href)
   url.searchParams.set('embedded','1')

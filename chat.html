@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>知识库问答 — Deng Cong</title>
+  <link rel="icon" href="mark.svg" />
+  <link rel="stylesheet" href="theme.css" />
   <script type="module" src="https://84b2abbb-946c-4465-b906-5a86ea78e65f.search.ai.cloudflare.com/assets/v0.0.43/search-snippet.es.js"></script>
   <script>
     (() => {
@@ -18,20 +20,16 @@
     })();
   </script>
   <style>
-    :root { --bg: #faf8f3; --ink: #1c1a17; --line: #c8c3b9; --blue: #a12a1d; color-scheme: light; }
-    :root[data-theme="dark"] { --bg: #08080a; --ink: #f5f5f7; --line: #2c2c30; --blue: #ff9180; color-scheme: dark; }
-    * { box-sizing: border-box; }
     body {
-      margin: 0;
       height: 100vh;
       height: 100dvh;
       display: grid;
       grid-template-rows: auto minmax(0, 1fr);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
     header {
+      --accent: var(--mint);
+      background: var(--forest);
+      color: #f8f1e4;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -39,15 +37,34 @@
       gap: 0 16px;
       min-height: 60px;
       padding: 8px clamp(16px, 4vw, 40px);
-      border-bottom: 1px solid var(--line);
     }
     h1 { margin: 0; font-size: 18px; font-weight: 650; }
-    [hidden] { display:none }
-    a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-size: 14px; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    header a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 14px; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
     main { min-width: 0; min-height: 0; }
-    chat-page-snippet { display: block; height: 100%; }
+    body.embedded { grid-template-rows: minmax(0, 1fr); }
+    .embedded header { display: none; }
+    chat-page-snippet {
+      display: block;
+      height: 100%;
+      --search-snippet-font-family: var(--font);
+      --search-snippet-font-size-base: 15px;
+      --search-snippet-font-size-lg: 16px;
+      --search-snippet-primary-color: var(--green);
+      --search-snippet-primary-hover: #1c6b37;
+      --search-snippet-background: var(--paper);
+      --search-snippet-surface: var(--surface);
+      --search-snippet-hover-background: var(--tint);
+      --search-snippet-border-color: var(--line);
+      --search-snippet-text-color: var(--ink);
+      --search-snippet-text-secondary: var(--muted);
+      --search-snippet-text-description: var(--muted);
+      --search-snippet-user-message-bg: var(--green);
+      --search-snippet-user-message-text: #fff;
+      --search-snippet-assistant-message-bg: var(--tint);
+      --search-snippet-assistant-message-text: var(--ink);
+      --search-snippet-focus-ring: #23834350;
+    }
     @media (max-width: 640px) {
       body {
         height: var(--chat-viewport-height, 100dvh);
@@ -91,7 +108,13 @@
         chat.setAttribute('placeholder','Ask a question…');
       }
       if (new URLSearchParams(location.search).get('embedded') === '1') {
-        document.querySelector('header a').hidden = true;
+        document.body.classList.add('embedded');
+        // Keyboard events inside the iframe don't bubble to the homepage.
+        window.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && !event.isComposing && !event.defaultPrevented) {
+            parent.postMessage('close-chat', location.protocol === 'file:' ? '*' : location.origin);
+          }
+        });
       }
       const timer = setTimeout(() => {
         status.textContent = english ? 'Could not load chat. Please try again later.' : '问答暂时无法加载，请稍后再试。';
@@ -114,6 +137,8 @@
         // The pinned Cloudflare component renders its layout inside Shadow DOM.
         const style = document.createElement('style');
         style.textContent = `
+          .chat-message-bubble a { color: var(--accent); }
+          button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
           @media (max-width: 640px) {
             .chat-page-container { position: relative; --mobile-chat-header-height: 56px; }
             .chat-page-header {

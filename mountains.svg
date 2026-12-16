@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 225" fill="none">
+  <defs>
+    <linearGradient id="mist">
+      <stop stop-color="#05251f"/>
+      <stop offset="1" stop-color="#05251f" stop-opacity="0"/>
+    </linearGradient>
+    <path id="ridge" d="M0 180 Q130 116 216 153 T431 119 T620 92 T790 16" stroke="#8fd4a4" stroke-width=".85"/>
+    <g id="fold">
+      <use href="#ridge"/><use href="#ridge" y="6"/><use href="#ridge" y="12"/>
+      <use href="#ridge" y="18"/><use href="#ridge" y="24"/>
+    </g>
+  </defs>
+  <circle cx="565" cy="62" r="27" fill="#f8f1e4" opacity=".94"/>
+  <g opacity=".47">
+    <use href="#fold"/><use href="#fold" y="30"/><use href="#fold" y="60"/>
+    <use href="#fold" y="90"/><use href="#fold" y="120"/><use href="#fold" y="150"/>
+  </g>
+  <path d="M0 195 Q161 218 332 162 T586 155 T770 112 V225 H0Z" fill="#0f3d23"/>
+  <path d="M0 225 Q175 138 386 199 T770 146 V225Z" fill="#0b2f1b"/>
+  <path d="M0 225 Q162 178 408 215 T770 178 V225Z" fill="#05251f"/>
+  <rect width="510" height="225" fill="url(#mist)"/>
+</svg>

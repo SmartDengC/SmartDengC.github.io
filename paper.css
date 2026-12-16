@@ -1,90 +1,117 @@
-:root {
-  --paper:#faf8f3; --ink:#1c1a17; --muted:#69635b; --rule:#c8c3b9; --red:#a12a1d;
-  --song:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
-  --roman:"Baskerville","Times New Roman",var(--song);
-  color-scheme:light;
-  scroll-padding-top:2rem;
+html {scroll-padding-top:20px}
+h1,h2,h3,p,figure,ul {margin:0}
+.wrap {width:min(90%,1080px); margin-inline:auto}
+header {
+  --accent:var(--mint);
+  background:var(--forest);
+  color:#f8f1e4;
 }
-:root[data-theme=dark] {
-  --paper:#1c1b19; --ink:#f2ebdc; --muted:#bbb2a6; --rule:#504b44; --red:#ff9180;
-  color-scheme:dark;
+header .wrap {position:relative; isolation:isolate}
+header .wrap::before {
+  content:""; position:absolute; z-index:-1; inset:68px -5.5% 0 28%;
+  background:url("mountains.svg") right bottom / contain no-repeat;
+  pointer-events:none;
 }
-* {box-sizing:border-box}
-body {
-  margin:auto; width:min(88%,1200px); color:var(--ink); background:var(--paper);
-  font:18px/1.65 var(--roman); -webkit-font-smoothing:antialiased;
+@media(min-width:1200px) {
+  header .wrap::before {mask-image:linear-gradient(to left,transparent,#000 16%)}
 }
-a,button {color:inherit; text-decoration:none; transition:color .18s}
-button {font:inherit; padding:0; background:none; border:none; cursor:pointer}
-a:hover,button:hover,a:hover h3,mark,i,.links a:hover,.row a:hover {color:var(--red)}
-mark {background:none}
-:focus-visible {outline:2px solid var(--red); outline-offset:4px}
-::selection {background:#ecc8b9; color:#201a17}
-header,nav,footer,.pick,.links,.row {display:flex; align-items:baseline; justify-content:space-between}
-header {padding:30px 0 12px; align-items:center}
-.name {font-size:clamp(24px,2.2vw,32px); white-space:nowrap}
-em {margin-left:4px; font-size:.93em}
-nav {align-items:center; gap:clamp(16px,3.1vw,48px); font-size:1.1em}
-nav a,button {padding-block:6px}
-#language {margin-left:1em; font-size:.88em; color:var(--muted)}
-#language b {color:var(--ink); font-weight:600}
-#theme {font:20px Georgia; margin-left:-.65em}
-h1,h2,h3,p,figure {margin:0; font-weight:normal}
-.preface {padding:clamp(72px,7.4vw,110px) 0 clamp(64px,6.4vw,94px)}
-h1 {font:400 clamp(32px,5.03vw,69px)/1.47 var(--song); letter-spacing:.012em}
-:lang(en) h1 {font:400 clamp(44px,5.65vw,83px)/1.1 var(--roman); letter-spacing:-.031em; max-width:23ch; text-wrap:balance}
-.credit {display:inline-block; margin-top:1.2em; font-size:1.08em}
-time {color:var(--muted); font-variant-numeric:tabular-nums; letter-spacing:.03em}
-.credit time {margin-left:1em}
-.preface p {margin-top:clamp(42px,4.7vw,70px); font-size:clamp(19px,2vw,27px)}
-section {display:grid; grid-template-columns:22% 1fr; padding-top:32px; border-top:3px solid; margin-bottom:82px}
-section>div {padding-left:5%; border-left:1px solid var(--rule)}
-h2 {font-size:clamp(24px,2.45vw,36px); font-weight:700; line-height:1.4}
-.pick,article,.row {border-bottom:1px solid var(--rule); padding:1.2em 0}
-.pick:first-child,article:first-child,.row:first-child {padding-top:0}
-.pick {gap:16px}
-.pick time {font-size:1.15em}
-.pick h3 {font-size:clamp(22px,2.25vw,32px); line-height:1.45}
-.pick p,.label,.links,.row a:not(:first-child),footer {color:var(--muted); font-size:.94em}
-.pick p {margin-top:6px}
-small {display:inline-block; margin-left:6px; font-style:italic}
-figure {margin-bottom:70px}
-img {display:block; width:100%; max-height:65vh; object-fit:contain}
-article {padding-block:42px}
-.label {letter-spacing:.04em}
-i {margin-right:.6rem}
-article h3 {font-size:clamp(38px,4vw,58px); line-height:1.25; letter-spacing:-.035em; margin:8px 0 16px}
-article p {max-width:33em; text-wrap:pretty; font-size:1.13em; line-height:1.9}
-.links,.row {justify-content:flex-start; gap:4px 24px; flex-wrap:wrap}
-.links {margin-top:1em}
-.row {padding-block:14px; font-size:1.1em}
-.row a:first-child {margin-right:auto}
-.row span,.links span {font: .75em system-ui; color:var(--red)}
-footer {border-top:1px solid var(--ink); padding:24px 50px 50px 0}
-@media(max-width:760px){
-  body {width:89%; font-size:16px}
-  header {display:block; padding-top:20px}
-  nav {font-size:17px; gap:0; margin-top:10px; border-top:1px solid var(--rule); padding-top:5px}
-  #theme,#language {margin:0}
-  .preface {padding:44px 0 56px}
-  h1 {font-size:6.35vw; line-height:1.72; letter-spacing:0}
-  :lang(en) h1 {font-size:clamp(34px,9.35vw,56px)}
-  .credit {font-size:15px}
-  .preface p {font-size:min(5.6vw,18px); line-height:1.9; margin-top:36px}
-  .break {display:block}
-  section {display:block; border-width:2px; padding-top:18px; margin-bottom:52px}
-  section>div {padding-left:0; border:0}
-  h2 {font-size:23px; margin-bottom:24px}
-  .pick {gap:10px}
-  .pick h3 {font-size:20px}
-  .pick time {font-size:16px}
-  .row {gap:6px 14px; font-size:16px}
-  .links a,.row a {padding:5px 0}
-  article {padding-block:28px}
-  figure {margin-bottom:48px}
+.bar,nav,footer,.pick,.links,dialog form {display:flex; align-items:center; justify-content:space-between}
+.bar {min-height:68px; border-bottom:1px solid #f8f1e42b}
+.name {font-size:18px; font-weight:600}
+.name em {font:italic 17px Georgia,serif; margin-left:5px; color:#f8f1e4cc}
+nav {font-size:14px; gap:clamp(16px,2.4vw,32px)}
+nav a,button,.links a,.credit,footer a {display:inline-flex; align-items:center; min-height:44px}
+#ask {min-height:34px; padding:0 16px; background:var(--green); color:white; border-radius:7px}
+#ask:hover {background:#1c6b37}
+#language {gap:4px; color:#f8f1e4bf}
+#language b {color:#f8f1e4}
+#language:hover {color:var(--mint)}
+#theme {font:20px Georgia,serif; justify-content:center; min-width:32px}
+#theme[aria-pressed=true] {transform:rotate(180deg)}
+.preface {padding:26px 0 17px}
+h1 {font:600 clamp(25px,2.4vw,30px)/1.4 Georgia,"Songti SC",STSong,serif}
+.preface p {font-size:15px; line-height:1.8; margin:8px 0 2px; max-width:min(45%,35ch); text-wrap:pretty}
+.credit {color:var(--mint); font-size:14px; gap:6px}
+.credit:hover,.links a:hover,footer a:hover {text-decoration:underline; text-underline-offset:4px}
+
+section,figure {margin-top:44px}
+#index {margin-top:24px}
+h2 {font-size:21px; font-weight:650; margin-bottom:12px; line-height:1.5}
+h2 span {font:500 11px ui-monospace,monospace; text-transform:uppercase; letter-spacing:.13em; color:var(--accent); margin-left:5px; vertical-align:middle}
+.topics {display:grid; grid-template-columns:repeat(3,1fr); background:var(--tint); border-radius:8px}
+.topics a,.entry a {font-size:16px; font-weight:600}
+.topics a {position:relative; text-align:center; padding:15px 0; border-radius:8px; color:var(--accent)}
+.topics a+a::before {content:""; position:absolute; inset:28% auto 28% 0; border-left:1px solid currentColor; opacity:.25}
+.topics a:hover {background:var(--accent); color:var(--paper)}
+.entry span,.links span {color:var(--accent)}
+#index a span,.links a span {font:14px system-ui}
+#index h3,.label {font-size:14px; font-weight:600; color:var(--accent)}
+#index h3 {margin:18px 0 3px}
+ul {list-style:none; padding:0}
+.tool,.pick {border-bottom:1px solid var(--line)}
+.tool {
+  display:grid; align-items:center; grid-template-columns:minmax(225px,28%) 1fr max-content;
+  gap:4px 16px; min-height:50px;
 }
-dialog {padding:0; border:1px solid var(--rule); width:min(850px,94vw); color:inherit; background:var(--paper)}
-dialog::backdrop {background:#14121080}
-dialog form {text-align:right; padding:4px 20px}
-iframe {width:100%; height:72vh; height:72dvh; display:block; border:none}
+.entry a {display:inline-block; padding-block:10px}
+.entry small {display:inline-block; font:400 12px var(--font); margin-left:6px; color:var(--muted)}
+.tool p,.links,.pick p,footer {font-size:14px; color:var(--muted)}
+.tool p {padding-block:8px; text-wrap:pretty}
+.links {gap:4px 18px; justify-content:flex-start; flex-wrap:wrap}
+.links span {margin-left:5px}
+.pick {padding:14px 0; gap:18px}
+.pick h3 {font-size:16px; font-weight:600; margin-bottom:2px}
+.pick small {display:inline-block; margin-left:5px; color:var(--accent)}
+time {font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums}
+figure img {display:block; width:100%; max-height:65vh; object-fit:contain}
+.works {display:grid; grid-template-columns:repeat(3,1fr); gap:32px}
+article {border-top:1px solid var(--line); padding-top:16px; display:flex; flex-direction:column}
+.label i {font:12px ui-monospace,monospace; margin-right:5px}
+article h3 {font-size:20px; margin:5px 0}
+article p {line-height:1.85; margin-bottom:6px; text-wrap:pretty}
+article .links {margin-top:auto}
+footer.wrap {margin-top:42px; border-top:1px solid var(--line); padding:12px 0 30px}
+
+dialog {border:none; padding:0; width:min(900px,94vw); max-height:95dvh; background:var(--paper); color:inherit; border-radius:12px}
+dialog::backdrop {background:#04171199}
+dialog form {padding:0 18px; font-size:14px; background:var(--forest); color:#f8f1e4; --accent:var(--mint)}
+iframe {display:block; width:100%; height:76vh; height:min(76dvh,calc(95dvh - 44px)); border:none}
 body:has(dialog[open]) {overflow:hidden}
+
+@media(max-width:820px) {
+  .tool {grid-template-columns:minmax(0,1fr) max-content; padding:5px 0 13px; gap:0 10px}
+  .tool p {grid-area:2/1/3/3; padding:0}
+  .tool .links {grid-area:1/2}
+  .works {grid-template-columns:1fr; gap:12px}
+  .preface p {max-width:min(60%,35ch)}
+}
+@media(max-width:650px) {
+  header .wrap::before {inset:90px -5.5% 0 0; background-size:110% auto}
+  .bar {display:block; padding:12px 0 6px}
+  nav {gap:0; margin-top:3px; font-size:13px}
+  #ask {padding-inline:12px}
+  #theme {min-width:28px}
+  .preface {padding:20px 0 12px}
+  .preface p {max-width:70%}
+  .topics a {font-size:clamp(13px,3.85vw,16px); padding-block:13px}
+  #index {margin-top:18px}
+  #index h3 {margin-top:14px}
+  #index .topics span {font-size:12px}
+  section,figure {margin-top:32px}
+  h2 {font-size:20px}
+  .pick {align-items:baseline; gap:10px}
+  .links {gap:4px 12px}
+  .links a {font-size:13px}
+  .tool {padding:0 0 9px}
+  .entry a {min-height:44px; padding-block:9px}
+  dialog {width:96vw; max-width:96vw}
+}
+@media(max-width:480px) {
+  header .wrap::before {opacity:.72}
+  .preface p {max-width:100%; text-shadow:0 1px 4px var(--forest)}
+  :lang(en) .preface p {max-width:70%}
+  .tool {align-items:start}
+}
+@media(max-width:380px) {
+  .entry small {display:block; margin:3px 0 0}
+}
