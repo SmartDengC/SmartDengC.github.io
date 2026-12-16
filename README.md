@@ -6,7 +6,7 @@
 
 - 修改 scripts/build.mjs 中的个人介绍、项目简介、代表作、索引或模板，运行 `node scripts/build.mjs` 重新生成两种语言的页面。首页与问答页共用 theme.css 配色和字体。首页排版由 paper.css 控制，交互由 paper.js 控制。
 - 在根目录放入允许公开的本人照片 photo.jpg，移除定位等元数据，重新生成即可展示。没有照片时整段省略。可在模板中补充中英文图片描述。
-- 发布时同时部署 index.html、en.html、chat.html、theme.css、paper.css、paper.js、mountains.svg、mark.svg 和可选的 photo.jpg。Cloudflare Pages 直接上传时使用这些文件组成的 ZIP。只上传 index.html 会缺少样式和英文版。
+- 使用 Cloudflare Pages 直接上传时，运行 `python3 scripts/package_pages.py /tmp/dengcong-pages.zip`，把生成的 ZIP 上传到项目的生产环境。脚本会重新构建中英文首页，并将所有网页、样式、脚本和插画放在压缩包根目录。
 - 原应用中两项仍为 HTTP，索引已标出。FreqtradeUI 指向访问者的本机。替换服务地址时修改模板中的 urls。
 
 ## 手选与同步
