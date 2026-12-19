@@ -18,8 +18,16 @@
     })();
   </script>
   <style>
-    :root { --bg: #fff; --ink: #1d1d1f; --line: #e8e8ed; --blue: #0066cc; color-scheme: light; }
-    :root[data-theme="dark"] { --bg: #08080a; --ink: #f5f5f7; --line: #2c2c30; --blue: #2997ff; color-scheme: dark; }
+    :root {
+      --bg: #fff; --surface: #f5f5f7; --ink: #1d1d1f; --muted: #62636b;
+      --line: #e8e8ed; --blue: #0066cc; --blue-hover: #0077ed;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #08080a; --surface: #1b1b1e; --ink: #f5f5f7; --muted: #b4b4bc;
+      --line: #2c2c30; --blue: #2997ff; --blue-hover: #64b5ff;
+      color-scheme: dark;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -30,6 +38,7 @@
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
     header {
       display: flex;
@@ -37,16 +46,33 @@
       align-items: center;
       justify-content: space-between;
       gap: 0 16px;
-      min-height: 60px;
+      min-height: 62px;
       padding: 8px clamp(16px, 4vw, 40px);
       border-bottom: 1px solid var(--line);
     }
-    h1 { margin: 0; font-size: 18px; font-weight: 650; }
-    a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-size: 14px; text-decoration: none; }
+    h1 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -.02em; }
+    a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-size: 14px; font-weight: 500; text-decoration: none; }
     a:hover { text-decoration: underline; }
-    a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
     main { min-width: 0; min-height: 0; }
-    chat-page-snippet { display: block; height: 100%; }
+    chat-page-snippet {
+      display: block; height: 100%;
+      --search-snippet-font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --search-snippet-background: var(--bg);
+      --search-snippet-surface: var(--surface);
+      --search-snippet-text-color: var(--ink);
+      --search-snippet-text-secondary: var(--muted);
+      --search-snippet-text-description: var(--muted);
+      --search-snippet-primary-color: var(--blue);
+      --search-snippet-primary-hover: var(--blue-hover);
+      --search-snippet-border-color: var(--line);
+      --search-snippet-hover-background: color-mix(in srgb, var(--blue) 7%, var(--bg));
+      --search-snippet-focus-ring: color-mix(in srgb, var(--blue) 20%, transparent);
+      --search-snippet-user-message-bg: var(--blue);
+      --search-snippet-user-message-text: var(--bg);
+      --search-snippet-assistant-message-bg: var(--surface);
+      --search-snippet-assistant-message-text: var(--ink);
+    }
     @media (max-width: 640px) {
       body {
         height: var(--chat-viewport-height, 100dvh);
@@ -91,6 +117,26 @@
         // The pinned Cloudflare component renders its layout inside Shadow DOM.
         const style = document.createElement('style');
         style.textContent = `
+          .chat-sidebar { background: var(--surface); }
+          .chat-page-header, .chat-input-area { background: var(--bg); }
+          .chat-page-header-title, .sidebar-title { font-size: 15px; font-weight: 600; }
+          .chat-list-item.active {
+            background: var(--search-snippet-hover-background);
+            border-color: color-mix(in srgb, var(--blue) 16%, var(--bg));
+          }
+          .new-chat-button, .chat-send-button { color: var(--bg); }
+          .chat-empty svg { color: var(--blue); opacity: .85; }
+          .chat-empty-title { font-size: clamp(21px, 2vw, 26px); font-weight: 650; letter-spacing: -.025em; }
+          .chat-empty-description { font-size: 15px; line-height: 1.65; }
+          .chat-input {
+            background: var(--surface); color: var(--ink); font-size: 15px;
+            border-radius: 18px; line-height: 1.5;
+          }
+          .chat-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--search-snippet-focus-ring); }
+          button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+          @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+          }
           @media (max-width: 640px) {
             .chat-page-container { position: relative; --mobile-chat-header-height: 56px; }
             .chat-page-header {
