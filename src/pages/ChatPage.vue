@@ -1,17 +1,21 @@
 <script setup>
 import ChatFrame from '../components/ChatFrame.vue'
+import qaIcon from '../assets/qa-icon.svg'
 import { useTheme } from '../theme'
 
-useTheme({ fromQuery: true })
+const { theme } = useTheme({ fromQuery: true })
 </script>
 
 <template>
   <header>
-    <h1>知识库问答</h1>
+    <div class="qa-brand">
+      <img :src="qaIcon" width="30" height="30" alt="">
+      <h1>知识库问答</h1>
+    </div>
     <a href="./index.html">返回首页</a>
   </header>
   <main>
-    <ChatFrame />
+    <ChatFrame :theme="theme" />
   </main>
 </template>
 
@@ -47,6 +51,8 @@ header {
   padding: 8px clamp(16px, 4vw, 40px);
   border-bottom: 1px solid var(--line);
 }
+.qa-brand { display: flex; align-items: center; gap: 10px; }
+.qa-brand img { flex: none; }
 h1 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -.02em; }
 a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-size: 14px; font-weight: 500; text-decoration: none; }
 a:hover { text-decoration: underline; }

@@ -135,7 +135,7 @@ const year = new Date().getFullYear()
   </main>
 
   <footer class="container footer"><span>© {{ year }} <strong>Deng Cong</strong>. All rights reserved.</span><span>Keep learning. Keep building.</span></footer>
-  <ChatBubble :chat-href="chatHref" />
+  <ChatBubble :chat-href="chatHref" :theme="theme" />
 </template>
 
 <style>

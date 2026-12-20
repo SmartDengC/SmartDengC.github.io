@@ -1,14 +1,20 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
-const emit = defineEmits(['close'])
+const props = defineProps({
+  theme: { type: String, required: true },
+  compact: Boolean,
+})
+const emit = defineEmits(['close', 'reset-state'])
 const url = new URL('https://qa.vdcc.cn:8443/public/qa')
+if (props.compact) url.searchParams.set('view', 'compact')
 const frame = ref(null)
 const attempt = ref(0)
 const unavailable = ref(false)
 let timeout
 
 function connect() {
+  emit('reset-state', null)
   unavailable.value = false
   attempt.value++
   clearTimeout(timeout)
@@ -21,12 +27,26 @@ function refresh() {
   frame.value?.contentWindow?.postMessage('qa:refresh', url.origin)
 }
 
+function resetConversation() {
+  frame.value?.contentWindow?.postMessage('qa:reset', url.origin)
+}
+
+function syncTheme() {
+  frame.value?.contentWindow?.postMessage({ type: 'qa:theme', theme: props.theme }, url.origin)
+}
+
+watch(() => props.theme, syncTheme)
+
 function onMessage(event) {
   if (event.origin !== url.origin || event.source !== frame.value?.contentWindow) return
 
   if (event.data === 'qa:ready') {
     clearTimeout(timeout)
     unavailable.value = false
+    syncTheme()
+    if (props.compact) frame.value.contentWindow.postMessage('qa:compact', url.origin)
+  } else if (props.compact && event.data?.type === 'qa:reset-state') {
+    emit('reset-state', event.data.enabled === true)
   } else if (event.data === 'qa:close') {
     emit('close')
   }
@@ -41,7 +61,7 @@ onBeforeUnmount(() => {
   clearTimeout(timeout)
 })
 
-defineExpose({ refresh })
+defineExpose({ refresh, resetConversation })
 </script>
 
 <template>
