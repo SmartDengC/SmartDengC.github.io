@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>知识库问答 — Deng Cong</title>
-  <script type="module" src="https://84b2abbb-946c-4465-b906-5a86ea78e65f.search.ai.cloudflare.com/assets/v0.0.43/search-snippet.es.js"></script>
+  <script defer src="./qa.js"></script>
   <script>
     (() => {
       const isTheme = value => value === 'dark' || value === 'light';
@@ -55,34 +55,9 @@
     a:hover { text-decoration: underline; }
     a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
     main { min-width: 0; min-height: 0; }
-    chat-page-snippet {
-      display: block; height: 100%;
-      --search-snippet-font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
-      --search-snippet-background: var(--bg);
-      --search-snippet-surface: var(--surface);
-      --search-snippet-text-color: var(--ink);
-      --search-snippet-text-secondary: var(--muted);
-      --search-snippet-text-description: var(--muted);
-      --search-snippet-primary-color: var(--blue);
-      --search-snippet-primary-hover: var(--blue-hover);
-      --search-snippet-border-color: var(--line);
-      --search-snippet-hover-background: color-mix(in srgb, var(--blue) 7%, var(--bg));
-      --search-snippet-focus-ring: color-mix(in srgb, var(--blue) 20%, transparent);
-      --search-snippet-user-message-bg: var(--blue);
-      --search-snippet-user-message-text: var(--bg);
-      --search-snippet-assistant-message-bg: var(--surface);
-      --search-snippet-assistant-message-text: var(--ink);
-    }
-    @media (max-width: 640px) {
-      body {
-        height: var(--chat-viewport-height, 100dvh);
-        padding-bottom: env(safe-area-inset-bottom);
-      }
-      header {
-        padding-top: calc(8px + env(safe-area-inset-top));
-        padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
-      }
-    }
+    #qa-frame { width:100%; height:100%; border:0; color-scheme:inherit; }
+    #qa-error { padding:20px; text-align:center; color:var(--muted); }
+    #qa-error button { font:inherit; cursor:pointer; color:var(--blue); background:none; border:0; }
   </style>
 </head>
 <body>
@@ -91,115 +66,8 @@
     <a href="./index.html">返回首页</a>
   </header>
   <main>
-    <chat-page-snippet
-      api-url="https://84b2abbb-946c-4465-b906-5a86ea78e65f.search.ai.cloudflare.com/"
-      placeholder="输入你的问题…"
-      translations='{"chatTitle":"知识库问答","chatPlaceholder":"输入你的问题…","chatInputAriaLabel":"输入问题","sendButtonLabel":"发送","sendButtonAriaLabel":"发送消息","chatEmptyTitle":"有什么想了解的？","chatEmptyDescription":"根据知识库内容回答你的问题。","loadingAriaLabel":"正在加载","errorPrefix":"请求失败","unknownError":"暂时无法回答，请稍后重试。","userAvatar":"我","assistantAvatar":"AI","historyTitle":"历史对话","newChatButton":"新建对话","clearChatButton":"清空对话","toggleSidebarTitle":"切换历史对话","deleteChatTitle":"删除对话","noChatsYet":"暂无对话","yesterday":"昨天","justNow":"刚刚","minuteAgo":"{n} 分钟前","minutesAgo":"{n} 分钟前","hourAgo":"{n} 小时前","hoursAgo":"{n} 小时前","loadingMessages":["正在检索知识库…","正在整理回答…"]}'>
-    </chat-page-snippet>
+    <iframe id="qa-frame" title="公开知识库问答" hidden></iframe>
+    <p id="qa-error" role="status" hidden>问答服务暂时无法连接。<button type="button">重试</button></p>
   </main>
-  <script>
-    (() => {
-      const chat = document.querySelector('chat-page-snippet');
-      const main = chat.parentElement;
-      chat.remove();
-      chat.setAttribute('theme', document.documentElement.dataset.theme);
-      customElements.whenDefined('chat-page-snippet').then(() => {
-        customElements.upgrade(chat);
-        chat.translations = JSON.parse(chat.getAttribute('translations'));
-        main.append(chat);
-
-        const mobile = window.matchMedia('(max-width: 640px)');
-        const shadow = chat.shadowRoot;
-        const sidebar = shadow.querySelector('.chat-sidebar');
-        const toggle = shadow.querySelector('.toggle-sidebar-button');
-        if (!sidebar || !toggle) return;
-
-        // The pinned Cloudflare component renders its layout inside Shadow DOM.
-        const style = document.createElement('style');
-        style.textContent = `
-          .chat-sidebar { background: var(--surface); }
-          .chat-page-header, .chat-input-area { background: var(--bg); }
-          .chat-page-header-title, .sidebar-title { font-size: 15px; font-weight: 600; }
-          .chat-list-item.active {
-            background: var(--search-snippet-hover-background);
-            border-color: color-mix(in srgb, var(--blue) 16%, var(--bg));
-          }
-          .new-chat-button, .chat-send-button { color: var(--bg); }
-          .chat-empty svg { color: var(--blue); opacity: .85; }
-          .chat-empty-title { font-size: clamp(21px, 2vw, 26px); font-weight: 650; letter-spacing: -.025em; }
-          .chat-empty-description { font-size: 15px; line-height: 1.65; }
-          .chat-input {
-            background: var(--surface); color: var(--ink); font-size: 15px;
-            border-radius: 18px; line-height: 1.5;
-          }
-          .chat-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--search-snippet-focus-ring); }
-          button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-          @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-          }
-          @media (max-width: 640px) {
-            .chat-page-container { position: relative; --mobile-chat-header-height: 56px; }
-            .chat-page-header {
-              box-sizing: border-box;
-              height: var(--mobile-chat-header-height);
-              padding: 6px 12px;
-              gap: 8px;
-            }
-            .chat-page-header-left, .chat-page-header-title { min-width: 0; }
-            .chat-page-header-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-            .chat-page-header-actions, .toggle-sidebar-button { flex-shrink: 0; }
-            .chat-sidebar {
-              position: absolute;
-              inset: var(--mobile-chat-header-height) 0 0;
-              z-index: 1;
-              width: auto;
-              min-width: 0;
-              border-right: 0;
-            }
-            .chat-sidebar.collapsed { display: none; }
-            .chat-page-container:has(.chat-sidebar:not(.collapsed)) .chat-page-content { visibility: hidden; }
-            .chat-page-content, .chat-messages { min-height: 0; }
-            .chat-input { min-width: 0; font-size: 16px; }
-          }
-        `;
-        shadow.append(style);
-
-        const historyOpen = () => !sidebar.classList.contains('collapsed');
-        const closeHistory = () => {
-          if (historyOpen()) toggle.click();
-        };
-        let desktopHistoryOpen = historyOpen();
-        toggle.addEventListener('click', () => {
-          toggle.setAttribute('aria-expanded', String(historyOpen()));
-        });
-        toggle.setAttribute('aria-expanded', String(historyOpen()));
-        shadow.addEventListener('click', event => {
-          if (mobile.matches && event.target.closest('.new-chat-button, .chat-list-item') &&
-              !event.target.closest('.chat-list-item-delete')) closeHistory();
-        });
-
-        const viewport = window.visualViewport;
-        const syncViewport = () => {
-          if (mobile.matches && viewport?.scale === 1) {
-            document.body.style.setProperty('--chat-viewport-height', `${viewport.height}px`);
-          } else {
-            document.body.style.removeProperty('--chat-viewport-height');
-          }
-        };
-        mobile.addEventListener('change', () => {
-          if (mobile.matches) {
-            desktopHistoryOpen = historyOpen();
-            closeHistory();
-          } else if (historyOpen() !== desktopHistoryOpen) {
-            toggle.click();
-          }
-          syncViewport();
-        });
-        viewport?.addEventListener('resize', syncViewport);
-        if (mobile.matches) closeHistory();
-        syncViewport();
-      });
-    })();
-  </script>
 </body>
 </html>

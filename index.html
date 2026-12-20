@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://dengcong.com/" />
   <link rel="canonical" href="https://dengcong.com/" />
   <title>Deng Cong — Personal Space</title>
-  <script type="module" src="https://84b2abbb-946c-4465-b906-5a86ea78e65f.search.ai.cloudflare.com/assets/v0.0.43/search-snippet.es.js"></script>
+  <script defer src="./qa.js"></script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2217%22%20fill%3D%22%231d1d1f%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2240%22%20fill%3D%22%23ffffff%22%20font-size%3D%2225%22%20font-weight%3D%22800%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20letter-spacing%3D%22-1.5%22%3EDC%3C%2Ftext%3E%3C%2Fsvg%3E" />
   <script>
     try {
@@ -137,16 +137,7 @@
     .app-address a { white-space: nowrap; text-underline-offset: 3px; }
     .app-button { flex: 0 0 auto; }
     .app-button svg { width: 15px; height: 15px; }
-    chat-bubble-snippet {
-      --search-snippet-primary-color: var(--blue);
-      --search-snippet-primary-hover: var(--blue-hover);
-      --chat-bubble-button-icon-color: var(--on-blue);
-      --chat-bubble-button-shadow: 0 5px 18px rgba(0,102,204,.18);
-      --chat-bubble-position: fixed;
-      --chat-bubble-button-z-index: 30;
-      --chat-bubble-button-bottom: calc(20px + env(safe-area-inset-bottom));
-      --chat-bubble-button-right: calc(20px + env(safe-area-inset-right));
-    }
+
     .footer { margin-top: 49px; padding: 22px 0 35px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--subtle); font-size: 12px; letter-spacing: .01em; }
     .footer strong { color: var(--muted); font-weight: 600; }
     @media(max-width: 900px) {
@@ -182,12 +173,7 @@
       .site-card { min-height: 158px; padding: 19px 21px; }
       .site-card h3 { margin: 11px 0 5px; }
       .site-card p { margin-bottom: 14px; max-width: min(18em, 100% - 24px); }
-      chat-bubble-snippet {
-        --chat-bubble-button-size: 48px;
-        --chat-bubble-button-icon-size: 22px;
-        --chat-bubble-button-right: calc(12px + env(safe-area-inset-right));
-        --chat-bubble-button-bottom: calc(12px + env(safe-area-inset-bottom));
-      }
+
       .card-icon { width: 39px; height: 39px; border-radius: 13px; }
       .card-icon svg { width: 20px; height: 20px; }
       .apps-section { margin-top: 38px; }
@@ -216,6 +202,17 @@
       html { scroll-behavior: auto; }
       *,*::before,*::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+    #qa-toggle, #qa-panel { position:fixed; right:clamp(12px,3vw,32px); z-index:100; }
+    #qa-toggle { bottom:calc(18px + env(safe-area-inset-bottom)); width:52px; height:52px; border:0; border-radius:50%; color:var(--on-blue); background:var(--blue); box-shadow:0 5px 20px #0066cc36; cursor:pointer; }
+    #qa-toggle svg { vertical-align:middle; }
+    #qa-panel { bottom:calc(82px + env(safe-area-inset-bottom)); width:min(420px,100vw - 24px); height:min(640px,100dvh - 100px - env(safe-area-inset-bottom)); background:var(--bg); border:1px solid var(--line); border-radius:20px; box-shadow:0 12px 48px #0002; overflow:hidden; }
+    #qa-panel:not([hidden]) { display:grid; grid-template-rows:auto minmax(0,1fr); }
+    #qa-panel header { display:flex; align-items:center; padding:0 12px 0 18px; border-bottom:1px solid var(--line); font-size:15px; }
+    #qa-panel a { margin-left:auto; color:var(--blue); font-size:13px; }
+    #qa-panel header button { background:none; border:none; color:var(--muted); font-size:24px; width:40px; height:48px; cursor:pointer; }
+    #qa-frame { width:100%; height:100%; border:0; color-scheme:inherit; }
+    #qa-error { padding:20px; text-align:center; color:var(--muted); }
+    #qa-error button { font:inherit; cursor:pointer; color:var(--blue); background:none; border:0; }
   </style>
 </head>
 <body>
@@ -345,22 +342,24 @@
   </main>
 
   <footer class="container footer"><span>© <span id="year">2026</span> <strong>Deng Cong</strong>. All rights reserved.</span><span>Keep learning. Keep building.</span></footer>
-  <chat-bubble-snippet
-    api-url="https://84b2abbb-946c-4465-b906-5a86ea78e65f.search.ai.cloudflare.com/"
-    placeholder="输入你的问题…"
-    translations='{"chatTitle":"知识库问答","chatPlaceholder":"输入你的问题…","chatInputAriaLabel":"输入问题","sendButtonLabel":"发送","sendButtonAriaLabel":"发送消息","chatEmptyTitle":"有什么想了解的？","chatEmptyDescription":"根据知识库内容回答你的问题。","openChatAriaLabel":"打开知识库问答","closeAriaLabel":"关闭问答","minimizeAriaLabel":"收起问答","clearHistoryAriaLabel":"清空对话","loadingAriaLabel":"正在加载","errorPrefix":"请求失败","unknownError":"暂时无法回答，请稍后重试。","userAvatar":"我","assistantAvatar":"AI","loadingMessages":["正在检索知识库…","正在整理回答…"]}'>
-  </chat-bubble-snippet>
+  <button id="qa-toggle" aria-controls="qa-panel" aria-expanded="false" aria-label="打开知识库问答">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 19l-5 3V8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5z"/><path d="M7 9h10M7 13h6"/></svg>
+  </button>
+  <section id="qa-panel" aria-label="知识库问答" hidden>
+    <header><strong>知识库问答</strong><a href="./chat.html">完整页面 ↗</a><button type="button" aria-label="收起问答">×</button></header>
+    <iframe id="qa-frame" title="公开知识库问答" hidden></iframe>
+    <p id="qa-error" role="status" hidden>问答服务暂时无法连接。<button type="button">重试</button></p>
+  </section>
   <script>
     (() => {
       const root = document.documentElement;
       const button = document.getElementById('themeToggle');
       const chatLink = document.getElementById('chatLink');
-      const chat = document.querySelector('chat-bubble-snippet');
       const updateThemeControls = () => {
         const theme = root.dataset.theme;
         button.setAttribute('aria-label', theme === 'dark' ? '切换浅色模式' : '切换深色模式');
         chatLink.href = `./chat.html?theme=${theme}`;
-        chat.setAttribute('theme', theme);
+        document.querySelector('#qa-panel a').href = chatLink.href;
       };
       button.addEventListener('click', () => {
         root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -369,9 +368,7 @@
       });
       document.getElementById('year').textContent = new Date().getFullYear();
       updateThemeControls();
-      customElements.whenDefined('chat-bubble-snippet').then(() => {
-        chat.translations = JSON.parse(chat.getAttribute('translations'));
-      });
+
     })();
   </script>
 </body>
