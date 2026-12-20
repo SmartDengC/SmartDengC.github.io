@@ -4,70 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>知识库问答 — Deng Cong</title>
-  <script defer src="./qa.js"></script>
-  <script>
-    (() => {
-      const isTheme = value => value === 'dark' || value === 'light';
-      let theme = new URLSearchParams(location.search).get('theme');
-      if (!isTheme(theme)) {
-        try { theme = localStorage.getItem('dc-theme'); } catch (_) {}
-      }
-      document.documentElement.dataset.theme = isTheme(theme)
-        ? theme
-        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    })();
-  </script>
-  <style>
-    :root {
-      --bg: #fff; --surface: #f5f5f7; --ink: #1d1d1f; --muted: #62636b;
-      --line: #e8e8ed; --blue: #0066cc; --blue-hover: #0077ed;
-      color-scheme: light;
-    }
-    :root[data-theme="dark"] {
-      --bg: #08080a; --surface: #1b1b1e; --ink: #f5f5f7; --muted: #b4b4bc;
-      --line: #2c2c30; --blue: #2997ff; --blue-hover: #64b5ff;
-      color-scheme: dark;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      height: 100vh;
-      height: 100dvh;
-      display: grid;
-      grid-template-rows: auto minmax(0, 1fr);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0 16px;
-      min-height: 62px;
-      padding: 8px clamp(16px, 4vw, 40px);
-      border-bottom: 1px solid var(--line);
-    }
-    h1 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -.02em; }
-    a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-size: 14px; font-weight: 500; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
-    main { min-width: 0; min-height: 0; }
-    #qa-frame { width:100%; height:100%; border:0; color-scheme:inherit; }
-    #qa-error { padding:20px; text-align:center; color:var(--muted); }
-    #qa-error button { font:inherit; cursor:pointer; color:var(--blue); background:none; border:0; }
-  </style>
 </head>
 <body>
-  <header>
-    <h1>知识库问答</h1>
-    <a href="./index.html">返回首页</a>
-  </header>
-  <main>
-    <iframe id="qa-frame" title="公开知识库问答" hidden></iframe>
-    <p id="qa-error" role="status" hidden>问答服务暂时无法连接。<button type="button">重试</button></p>
-  </main>
+  <div id="app"><!--app-html--></div>
+  <script type="module" src="/src/chat.js"></script>
 </body>
 </html>
